@@ -324,6 +324,87 @@
             font-weight: 500;
         }
 
+        /* ========== ПРОФИЛЬ ========== */
+        .profile-container {
+            padding: 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .profile-email {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .profile-form {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            border-color: #1a2980;
+            outline: none;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
         /* ========== ТАБ-БАР (4 ВИДЖЕТА СНИЗУ) ========== */
         .tab-bar {
             position: fixed;
@@ -402,239 +483,247 @@
             color: #2e7d32;
             border: 1px solid #c8e6c9;
         }
-        
-        /* ========== ИЗОЛИРОВАННЫЕ СТИЛИ ПРОФИЛЯ ANIMA ========== */
-        .anima-profile {
-            height: 100%;
-            overflow-y: auto;
-        }
+        /* ========== СТИЛИ ПРОФИЛЯ ИЗ ANIMA ========== */
+#profile-page {
+    background: linear-gradient(135deg, #1a2980, #26d0ce);
+    min-height: 100vh;
+}
 
-        .anima-profile .profile-container {
-            background: linear-gradient(135deg, #1a2980, #26d0ce);
-            min-height: 100vh;
-            padding: 0 !important;
-        }
+.profile-container[style*="padding: 0"] {
+    background: none !important;
+    min-height: 100%;
+}
 
-        .anima-profile .container {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 20px;
-            padding-bottom: 100px;
-        }
+.profile-container .container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: calc(100vh - 70px); /* Учитываем таб-бар */
+    padding-bottom: 70px;
+}
 
-        .anima-profile .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            color: white;
-        }
+.profile-container .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 0;
+    color: white;
+}
 
-        .anima-profile .back-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-        }
+.profile-container .back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
 
-        .anima-profile .lang-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            font-size: 14px;
-        }
+.profile-container .lang-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+}
 
-        .anima-profile .profile-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 40px 20px;
-            text-align: center;
-            border-radius: 20px 20px 0 0;
-            color: white;
-            margin-bottom: -20px;
-        }
+.profile-container .profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    border-radius: 0;
+}
 
-        .anima-profile .avatar-container {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
+.profile-container .avatar-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+}
 
-        .anima-profile .avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 4px solid white;
-            object-fit: cover;
-        }
+.profile-container .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+}
 
-        .anima-profile .camera-btn {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 32px;
-            height: 32px;
-            background: #667eea;
-            border: 2px solid white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
+.profile-container .camera-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    background: #667eea;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
 
-        .anima-profile .profile-name {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
+.profile-container .profile-name {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
 
-        .anima-profile .profile-location {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 16px;
-        }
+.profile-container .profile-location {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 16px;
+}
 
-        .anima-profile .looking-company {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 8px 20px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            font-size: 14px;
-        }
+.profile-container .looking-company {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+}
 
-        .anima-profile .content {
-            background: white;
-            border-radius: 20px;
-            padding: 30px 20px 20px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
+.profile-container .content {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    margin-top: -20px;
+    min-height: 400px;
+}
 
-        .anima-profile .card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
+.profile-container .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
 
-        .anima-profile .card-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #333;
-        }
+.profile-container .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #333;
+}
 
-        .anima-profile .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
+.profile-container .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
 
-        .anima-profile .stat-item {
-            text-align: center;
-        }
+.profile-container .stat-item {
+    text-align: center;
+}
 
-        .anima-profile .stat-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 8px;
-            font-size: 24px;
-        }
+.profile-container .stat-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 24px;
+}
 
-        .anima-profile .stat-value {
-            font-size: 20px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
-        }
+.profile-container .stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
 
-        .anima-profile .stat-label {
-            font-size: 12px;
-            color: #666;
-        }
+.profile-container .stat-label {
+    font-size: 12px;
+    color: #666;
+}
 
-        .anima-profile .interests-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+.profile-container .interests-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-        .anima-profile .interest-tag {
-            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-            color: #667eea;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-        }
+.profile-container .interest-tag {
+    background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+    color: #667eea;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
 
-        .anima-profile .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
+.profile-container .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
 
-        .anima-profile .achievement-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-        }
+.profile-container .achievement-item {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
 
-        .anima-profile .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
+.profile-container .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
 
-        .anima-profile .gallery-item {
-            aspect-ratio: 1;
-            border-radius: 12px;
-            overflow: hidden;
-        }
+.profile-container .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+}
 
-        .anima-profile .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+.profile-container .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
-        @media (max-width: 768px) {
-            .anima-profile .container {
-                padding: 10px;
-                padding-bottom: 80px;
-            }
-            
-            .anima-profile .stats-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .anima-profile .achievements-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+/* Адаптивность */
+@media (max-width: 768px) {
+    .profile-container .container {
+        padding: 0 10px;
+    }
+
+    .profile-container .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .profile-container .achievements-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-container .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-container .achievements-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
     </style>
 </head>
 <body>
@@ -773,117 +862,28 @@
 
             <!-- Профиль -->
             <section id="profile-page" class="page-section">
-                <!-- ОБЕРТКА ДЛЯ ИЗОЛЯЦИИ СТИЛЕЙ -->
-                <div class="anima-profile">
-                    <!-- НАЧИНАЕТСЯ КОД ИЗ ANIMA -->
-                    <div class="profile-container" style="padding: 0; background: none;">
-                        <div class="container">
-                            <div class="header">
-                                <button class="back-btn" onclick="goBack()">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M19 12H5M12 19l-7-7 7-7"/>
-                                    </svg>
-                                </button>
-                                <h1 id="pageTitle">Профиль</h1>
-                                <button class="lang-btn" onclick="toggleLanguage()">中文</button>
-                            </div>
-
-                            <div class="profile-header">
-                                <div class="avatar-container">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Profile" class="avatar">
-                                    <button class="camera-btn">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                                            <circle cx="12" cy="13" r="4"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <div class="profile-name" id="profileName">Алексей Иванов</div>
-                                <div class="profile-location" id="profileLocation">📍 Санкт-Петербург, Россия</div>
-                                <div class="looking-company">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                        <circle cx="9" cy="7" r="4"/>
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                                    </svg>
-                                    <span id="lookingCompany">Ищу компанию</span>
-                                </div>
-                            </div>
-
-                            <div class="content">
-                                <div class="card">
-                                    <h3 class="card-title" id="statsTitle">Статистика</h3>
-                                    <div class="stats-grid">
-                                        <div class="stat-item">
-                                            <div class="stat-icon">📍</div>
-                                            <div class="stat-value">12</div>
-                                            <div class="stat-label" id="routesLabel">Маршрутов</div>
-                                        </div>
-                                        <div class="stat-item">
-                                            <div class="stat-icon">⭐</div>
-                                            <div class="stat-value">4.8</div>
-                                            <div class="stat-label" id="ratingLabel">Рейтинг</div>
-                                        </div>
-                                        <div class="stat-item">
-                                            <div class="stat-icon">👥</div>
-                                            <div class="stat-value">8</div>
-                                            <div class="stat-label" id="groupsLabel">Групп</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="card">
-                                    <h3 class="card-title" id="interestsTitle">Интересы</h3>
-                                    <div class="interests-grid" id="interestsGrid">
-                                        <span class="interest-tag">Архитектура</span>
-                                        <span class="interest-tag">Еда</span>
-                                        <span class="interest-tag">История</span>
-                                        <span class="interest-tag">Искусство</span>
-                                        <span class="interest-tag">Фотография</span>
-                                        <span class="interest-tag">Активный отдых</span>
-                                    </div>
-                                </div>
-
-                                <div class="card">
-                                    <h3 class="card-title" id="achievementsTitle">Достижения</h3>
-                                    <div class="achievements-grid">
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                        <div class="achievement-item">🏆</div>
-                                    </div>
-                                </div>
-
-                                <div class="card">
-                                    <h3 class="card-title" id="galleryTitle">Галерея</h3>
-                                    <div class="gallery-grid">
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=200&h=200&fit=crop" alt="Gallery 1">
-                                        </div>
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=200&h=200&fit=crop" alt="Gallery 2">
-                                        </div>
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=200&h=200&fit=crop" alt="Gallery 3">
-                                        </div>
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=200&h=200&fit=crop" alt="Gallery 4">
-                                        </div>
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=200&h=200&fit=crop" alt="Gallery 5">
-                                        </div>
-                                        <div class="gallery-item">
-                                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop" alt="Gallery 6">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
                         </div>
+                        <h2 class="profile-name" id="profileName">Гость</h2>
+                        <p class="profile-email" id="profileEmail">Войдите в аккаунт</p>
+                    </div>
+
+                    <div class="profile-form" id="profileForm">
+                        <div class="form-group">
+                            <label class="form-label">ФИО</label>
+                            <input type="text" class="form-input" id="profileFullName" placeholder="Иванов Иван Иванович">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="profileEmailInput" placeholder="ваш@email.com">
+                        </div>
+                        <button class="save-btn" onclick="saveProfile()">Сохранить изменения</button>
+                        <button class="save-btn" onclick="logout()" style="background: #f44336; margin-top: 10px;">
+                            <i class="fas fa-sign-out-alt"></i> Выйти
+                        </button>
                     </div>
                 </div>
             </section>
@@ -1171,83 +1171,38 @@
             });
         }
 
-        // ==================== ФУНКЦИИ ПРОФИЛЯ ====================
-        function goBack() {
-            // Возврат на главную страницу
-            document.querySelectorAll('.page-section').forEach(section => {
-                section.classList.remove('active');
-            });
-            document.getElementById('home-page').classList.add('active');
-            
-            // Обновить таб-бар
-            document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
-            document.querySelector('.tab-item[data-page="home"]').classList.add('active');
-            
-            // Обновить размер карты
-            if (typeof currentMap !== 'undefined' && currentMap) {
-                setTimeout(() => {
-                    currentMap.invalidateSize();
-                }, 100);
+        // ==================== ПРОФИЛЬ ====================
+        function updateProfile() {
+            if (!currentUser) return;
+
+            document.getElementById('profileName').textContent = currentUser.user_metadata?.full_name || 'Пользователь';
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileFullName').value = currentUser.user_metadata?.full_name || '';
+            document.getElementById('profileEmailInput').value = currentUser.email;
+        }
+
+        async function saveProfile() {
+            const newName = document.getElementById('profileFullName').value;
+
+            try {
+                const { error } = await supabase.auth.updateUser({
+                    data: { full_name: newName }
+                });
+
+                if (error) throw error;
+
+                currentUser.user_metadata.full_name = newName;
+                updateProfile();
+                alert('Профиль обновлен!');
+
+            } catch (error) {
+                alert('Ошибка обновления: ' + error.message);
             }
         }
 
-        let currentLang = 'ru';
-
-        const translations = {
-            ru: {
-                pageTitle: 'Профиль',
-                profileName: 'Алексей Иванов',
-                profileLocation: '📍 Санкт-Петербург, Россия',
-                lookingCompany: 'Ищу компанию',
-                statsTitle: 'Статистика',
-                routesLabel: 'Маршрутов',
-                ratingLabel: 'Рейтинг',
-                groupsLabel: 'Групп',
-                interestsTitle: 'Интересы',
-                interests: ['Архитектура', 'Еда', 'История', 'Искусство', 'Фотография', 'Активный отдых'],
-                achievementsTitle: 'Достижения',
-                galleryTitle: 'Галерея',
-                langBtn: '中文'
-            },
-            zh: {
-                pageTitle: '个人资料',
-                profileName: '阿列克谢·伊万诺夫',
-                profileLocation: '📍 俄罗斯圣彼得堡',
-                lookingCompany: '寻找同伴',
-                statsTitle: '统计',
-                routesLabel: '路线',
-                ratingLabel: '评分',
-                groupsLabel: '群组',
-                interestsTitle: '兴趣',
-                interests: ['建筑', '美食', '历史', '艺术', '摄影', '户外活动'],
-                achievementsTitle: '成就',
-                galleryTitle: '画廊',
-                langBtn: 'RU'
-            }
-        };
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ru' ? 'zh' : 'ru';
-            const t = translations[currentLang];
-
-            document.getElementById('pageTitle').textContent = t.pageTitle;
-            document.getElementById('profileName').textContent = t.profileName;
-            document.getElementById('profileLocation').textContent = t.profileLocation;
-            document.getElementById('lookingCompany').textContent = t.lookingCompany;
-            document.getElementById('statsTitle').textContent = t.statsTitle;
-            document.getElementById('routesLabel').textContent = t.routesLabel;
-            document.getElementById('ratingLabel').textContent = t.ratingLabel;
-            document.getElementById('groupsLabel').textContent = t.groupsLabel;
-            document.getElementById('interestsTitle').textContent = t.interestsTitle;
-            document.getElementById('achievementsTitle').textContent = t.achievementsTitle;
-            document.getElementById('galleryTitle').textContent = t.galleryTitle;
-
-            const interestsGrid = document.getElementById('interestsGrid');
-            interestsGrid.innerHTML = t.interests.map(interest => 
-                `<span class="interest-tag">${interest}</span>`
-            ).join('');
-
-            document.querySelector('.lang-btn').textContent = t.langBtn;
+        async function logout() {
+            await supabase.auth.signOut();
+            location.reload();
         }
 
         // ==================== НАВИГАЦИЯ ====================
