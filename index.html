@@ -2,392 +2,1279 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Russia Trails | Регистрация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Russia Trails | Путешествия</title>
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          crossorigin=""/>
+
+    <!-- Supabase JS -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background: linear-gradient(135deg, #1a2980, #26d0ce);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            display: flex;
-            max-width: 1000px;
-            width: 100%;
-            background: white;
-            border-radius: 20px;
+            height: 100vh;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
-        .welcome-section {
-            flex: 1;
-            background: linear-gradient(rgba(26, 41, 128, 0.8), rgba(38, 208, 206, 0.8)), 
-                        url('https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 50px 40px;
+        /* ========== ЭКРАН АВТОРИЗАЦИИ ========== */
+        .auth-screen {
+            width: 100%;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
         }
 
-        .welcome-section h1 {
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo h1 {
             font-size: 32px;
-            margin-bottom: 15px;
-            font-weight: 700;
+            color: #1a2980;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
         }
 
-        .welcome-section p {
-            font-size: 16px;
-            opacity: 0.9;
+        .auth-logo p {
+            color: #666;
+            max-width: 400px;
             line-height: 1.5;
         }
 
-        .form-section {
-            flex: 1;
-            padding: 40px 30px;
-        }
-
-        .logo {
-            color: #1a2980;
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 25px;
-            text-align: center;
-        }
-
-        .form-container {
-            display: none;
-        }
-
-        .form-container.active {
-            display: block;
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
         }
 
         .form-title {
-            font-size: 22px;
-            color: #333;
-            margin-bottom: 20px;
+            font-size: 24px;
+            color: #1a2980;
+            margin-bottom: 25px;
             text-align: center;
+            font-weight: 600;
         }
 
         .input-group {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             color: #555;
             font-weight: 500;
-            font-size: 14px;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
             font-size: 15px;
-            transition: border 0.3s;
         }
 
-        .input-group input:focus {
-            border-color: #1a2980;
-            outline: none;
+        .input-with-icon {
+            position: relative;
         }
 
-        .checkbox {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 14px;
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 18px;
         }
 
-        .checkbox input {
-            margin-right: 8px;
-            transform: scale(1.1);
-        }
-
-        .btn {
+        .input-with-icon input {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(to right, #1a2980, #26d0ce);
-            color: white;
-            border: none;
-            border-radius: 8px;
+            padding: 16px 16px 16px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
             font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
+            background: #fafafa;
             transition: all 0.3s;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(26, 41, 128, 0.3);
+        .input-with-icon input:focus {
+            border-color: #1a2980;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 41, 128, 0.1);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .auth-btn:active {
+            transform: scale(0.98);
         }
 
         .switch-form {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
             color: #666;
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .switch-form a {
             color: #1a2980;
             text-decoration: none;
             font-weight: 600;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* ========== ОСНОВНОЕ ПРИЛОЖЕНИЕ ========== */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            background: #f8f9fa;
+        }
+
+        /* Шапка */
+        .app-header {
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            padding: 18px 20px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Основной контент */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 70px; /* Отступ для таб-бара */
+        }
+
+        /* Секции */
+        .page-section {
+            display: none;
+            min-height: 100%;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ========== ГЛАВНАЯ (КАРТА) ========== */
+        #map {
+            width: 100%;
+            height: calc(100vh - 130px);
+        }
+
+        .map-controls {
+            position: absolute;
+            bottom: 80px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .map-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #1a2980;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .map-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* ========== МАРШРУТЫ ========== */
+        .routes-container {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #1a2980;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .routes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .routes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .route-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
             cursor: pointer;
         }
 
-        .switch-form a:hover {
-            text-decoration: underline;
+        .route-card:active {
+            transform: scale(0.98);
         }
 
-        #map-container {
-            display: none;
+        .route-image {
             width: 100%;
-            height: 500px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 20px;
+            height: 180px;
+            object-fit: cover;
         }
 
-        .mobile-warning {
-            display: none;
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            color: #856404;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .route-info {
+            padding: 20px;
+        }
+
+        .route-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .route-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            color: #666;
             font-size: 14px;
         }
 
+        .route-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .route-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e3f2fd;
+            color: #1a2980;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* ========== ТАБ-БАР (4 ВИДЖЕТА СНИЗУ) ========== */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.1);
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 5px;
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .tab-item.active {
+            color: #1a2980;
+        }
+
+        .tab-item i {
+            font-size: 22px;
+        }
+
+        .tab-label {
+            font-weight: 500;
+        }
+
+        /* ========== ГРУППЫ ========== */
+        .groups-container {
+            padding: 20px;
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .coming-soon i {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* ========== СООБЩЕНИЯ ========== */
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        /* ========== ИЗОЛИРОВАННЫЕ СТИЛИ ПРОФИЛЯ ANIMA ========== */
+        .anima-profile {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .anima-profile .profile-container {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            padding: 0 !important;
+        }
+
+        .anima-profile .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .anima-profile .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .anima-profile .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .anima-profile .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+        }
+
+        .anima-profile .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            margin-bottom: -20px;
+        }
+
+        .anima-profile .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .anima-profile .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .anima-profile .camera-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background: #667eea;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .anima-profile .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .anima-profile .profile-location {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .anima-profile .looking-company {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+        }
+
+        .anima-profile .content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .anima-profile .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .anima-profile .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .anima-profile .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .anima-profile .stat-item {
+            text-align: center;
+        }
+
+        .anima-profile .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 24px;
+        }
+
+        .anima-profile .stat-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .anima-profile .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .anima-profile .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .anima-profile .interest-tag {
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .anima-profile .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .anima-profile .achievement-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .anima-profile .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .anima-profile .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .anima-profile .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                max-width: 95%;
-                margin: 10px auto;
+            .anima-profile .container {
+                padding: 10px;
+                padding-bottom: 80px;
             }
             
-            .welcome-section {
-                padding: 30px 25px;
+            .anima-profile .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
             }
             
-            .form-section {
-                padding: 30px 25px;
-            }
-            
-            .welcome-section h1 {
-                font-size: 26px;
-            }
-            
-            .mobile-warning {
-                display: block;
+            .anima-profile .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
     </style>
 </head>
 <body>
-    <!-- Стартовое окно -->
-    <div id="start-container" class="container">
-        <div class="welcome-section">
-            <h1>Добро пожаловать в Russia Trails</h1>
-            <p>Откройте для себя Россию: её бескрайние просторы, уникальные природные ландшафты и богатое культурное наследие.</p>
+    <!-- ЭКРАН АВТОРИЗАЦИИ -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-logo">
+            <h1>
+                <i class="fas fa-map-marked-alt"></i>
+                RUSSIA TRAILS
+            </h1>
+            <p>Откройте для себя Россию: уникальные маршруты и красивые места</p>
         </div>
-        <div class="form-section">
-            <div class="logo"><i class="fas fa-map-marked-alt"></i> RUSSIA TRAILS</div>
-            
-            <div class="mobile-warning">
-                <i class="fas fa-mobile-alt"></i> Для лучшего опыта используйте полную версию на компьютере
-            </div>
-            
+
+        <div class="auth-card">
             <!-- Форма входа -->
-            <div id="login-form" class="form-container active">
+            <div id="login-form" class="auth-form active">
                 <h2 class="form-title">Вход в аккаунт</h2>
+                <div id="login-message" class="message" style="display: none;"></div>
                 <form id="loginForm">
                     <div class="input-group">
-                        <label for="login-email"><i class="fas fa-envelope"></i> Email</label>
-                        <input type="email" id="login-email" placeholder="ваш@email.com" required>
+                        <label for="login-email">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="login-email" placeholder="ваш@email.com" required>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="login-password"><i class="fas fa-lock"></i> Пароль</label>
-                        <input type="password" id="login-password" placeholder="Введите пароль" required>
+                        <label for="login-password">Пароль</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="login-password" placeholder="Введите пароль" required>
+                        </div>
                     </div>
-                    <div class="checkbox">
-                        <input type="checkbox" id="remember">
-                        <label for="remember">Запомнить меня</label>
-                    </div>
-                    <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
                 </form>
                 <div class="switch-form">
-                    Нет аккаунта? <a id="to-register">Зарегистрироваться</a>
+                    Нет аккаунта? <a href="#" onclick="showRegisterForm()">Зарегистрироваться</a>
                 </div>
             </div>
-            
+
             <!-- Форма регистрации -->
-            <div id="register-form" class="form-container">
+            <div id="register-form" class="auth-form">
                 <h2 class="form-title">Регистрация</h2>
+                <div id="register-message" class="message" style="display: none;"></div>
                 <form id="registerForm">
                     <div class="input-group">
-                        <label for="reg-name"><i class="fas fa-user"></i> Имя</label>
-                        <input type="text" id="reg-name" placeholder="Ваше имя" required>
+                        <label for="register-name">Имя</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="register-name" placeholder="Ваше имя" required>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="reg-email"><i class="fas fa-envelope"></i> Email</label>
-                        <input type="email" id="reg-email" placeholder="ваш@email.com" required>
+                        <label for="register-email">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="register-email" placeholder="ваш@email.com" required>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="reg-password"><i class="fas fa-lock"></i> Пароль</label>
-                        <input type="password" id="reg-password" placeholder="Придумайте пароль" required>
+                        <label for="register-password">Пароль</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="register-password" placeholder="Придумайте пароль" required>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="reg-confirm"><i class="fas fa-lock"></i> Подтвердите пароль</label>
-                        <input type="password" id="reg-confirm" placeholder="Повторите пароль" required>
+                        <label for="register-confirm">Подтвердите пароль</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="register-confirm" placeholder="Повторите пароль" required>
+                        </div>
                     </div>
-                    <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
                 </form>
                 <div class="switch-form">
-                    Уже есть аккаунт? <a id="to-login">Войти</a>
+                    Уже есть аккаунт? <a href="#" onclick="showLoginForm()">Войти</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Контейнер для карты -->
-    <div id="map-container"></div>
+    <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <div id="app-container" class="app-container">
+        <!-- Шапка -->
+        <div class="app-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>RUSSIA TRAILS</span>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="app-content">
+            <!-- Главная (Карта) -->
+            <section id="home-page" class="page-section active">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button class="map-btn" onclick="addMarkerAtCenter()" title="Добавить точку">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button class="map-btn" onclick="centerOnUser()" title="Мое местоположение">
+                        <i class="fas fa-location-crosshairs"></i>
+                    </button>
+                    <button class="map-btn" onclick="clearMarkers()" title="Очистить все точки">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Маршруты -->
+            <section id="routes-page" class="page-section">
+                <div class="routes-container">
+                    <h2 class="section-title">Популярные маршруты</h2>
+                    <div class="routes-grid" id="routesGrid">
+                        <!-- Маршруты загружаются через JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Группы -->
+            <section id="groups-page" class="page-section">
+                <div class="groups-container">
+                    <h2 class="section-title">Группы</h2>
+                    <div class="coming-soon">
+                        <i class="fas fa-users"></i>
+                        <h3>Скоро здесь будут группы</h3>
+                        <p>Вы сможете находить компанию для совместных путешествий</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Профиль -->
+            <section id="profile-page" class="page-section">
+                <!-- ОБЕРТКА ДЛЯ ИЗОЛЯЦИИ СТИЛЕЙ -->
+                <div class="anima-profile">
+                    <!-- НАЧИНАЕТСЯ КОД ИЗ ANIMA -->
+                    <div class="profile-container" style="padding: 0; background: none;">
+                        <div class="container">
+                            <div class="header">
+                                <button class="back-btn" onclick="goBack()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                    </svg>
+                                </button>
+                                <h1 id="pageTitle">Профиль</h1>
+                                <button class="lang-btn" onclick="toggleLanguage()">中文</button>
+                            </div>
+
+                            <div class="profile-header">
+                                <div class="avatar-container">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Profile" class="avatar">
+                                    <button class="camera-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                            <circle cx="12" cy="13" r="4"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="profile-name" id="profileName">Алексей Иванов</div>
+                                <div class="profile-location" id="profileLocation">📍 Санкт-Петербург, Россия</div>
+                                <div class="looking-company">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <span id="lookingCompany">Ищу компанию</span>
+                                </div>
+                            </div>
+
+                            <div class="content">
+                                <div class="card">
+                                    <h3 class="card-title" id="statsTitle">Статистика</h3>
+                                    <div class="stats-grid">
+                                        <div class="stat-item">
+                                            <div class="stat-icon">📍</div>
+                                            <div class="stat-value">12</div>
+                                            <div class="stat-label" id="routesLabel">Маршрутов</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-icon">⭐</div>
+                                            <div class="stat-value">4.8</div>
+                                            <div class="stat-label" id="ratingLabel">Рейтинг</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-icon">👥</div>
+                                            <div class="stat-value">8</div>
+                                            <div class="stat-label" id="groupsLabel">Групп</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <h3 class="card-title" id="interestsTitle">Интересы</h3>
+                                    <div class="interests-grid" id="interestsGrid">
+                                        <span class="interest-tag">Архитектура</span>
+                                        <span class="interest-tag">Еда</span>
+                                        <span class="interest-tag">История</span>
+                                        <span class="interest-tag">Искусство</span>
+                                        <span class="interest-tag">Фотография</span>
+                                        <span class="interest-tag">Активный отдых</span>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <h3 class="card-title" id="achievementsTitle">Достижения</h3>
+                                    <div class="achievements-grid">
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                        <div class="achievement-item">🏆</div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <h3 class="card-title" id="galleryTitle">Галерея</h3>
+                                    <div class="gallery-grid">
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=200&h=200&fit=crop" alt="Gallery 1">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=200&h=200&fit=crop" alt="Gallery 2">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=200&h=200&fit=crop" alt="Gallery 3">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=200&h=200&fit=crop" alt="Gallery 4">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=200&h=200&fit=crop" alt="Gallery 5">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop" alt="Gallery 6">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ТАБ-БАР (4 виджета снизу) -->
+        <div class="tab-bar">
+            <button class="tab-item active" data-page="home">
+                <i class="fas fa-map"></i>
+                <span class="tab-label">Главная</span>
+            </button>
+            <button class="tab-item" data-page="routes">
+                <i class="fas fa-route"></i>
+                <span class="tab-label">Маршруты</span>
+            </button>
+            <button class="tab-item" data-page="groups">
+                <i class="fas fa-users"></i>
+                <span class="tab-label">Группы</span>
+            </button>
+            <button class="tab-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span class="tab-label">Профиль</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
     <script>
-        // Проверяем мобильное устройство
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        
-        if (isMobile) {
-            console.log("Мобильное устройство обнаружено");
+        // ==================== КОНФИГУРАЦИЯ SUPABASE ====================
+        const supabaseUrl = 'https://jlykbogtjybqysjyjgjh.supabase.co';
+        const supabaseKey = 'sb_publishable_-4KXIY05Dsd95F1RirHv3g_RiNBrdGo';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Глобальные переменные
+        let currentMap = null;
+        let currentUser = null;
+        let markers = [];
+        let routesData = [];
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            setupFormHandlers();
+            setupTabBar();
+            loadRoutes();
+
+            // Автозаполнение для теста
+            setTimeout(() => {
+                document.getElementById('login-email').value = 'test@example.com';
+                document.getElementById('login-password').value = 'password123';
+            }, 500);
+        });
+
+        // ==================== АВТОРИЗАЦИЯ ====================
+        function setupFormHandlers() {
+            // Вход
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const { data, error } = await supabase.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                    if (error) throw error;
+
+                    currentUser = data.user;
+                    showApp();
+
+                } catch (error) {
+                    showMessage('login', 'Ошибка входа: ' + error.message, 'error');
+                }
+            });
+
+            // Регистрация
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+
+                if (password !== confirm) {
+                    showMessage('register', 'Пароли не совпадают', 'error');
+                    return;
+                }
+
+                try {
+                    const { data, error } = await supabase.auth.signUp({
+                        email: email,
+                        password: password,
+                        options: {
+                            data: {
+                                full_name: name
+                            }
+                        }
+                    });
+
+                    if (error) throw error;
+
+                    showMessage('register', '✅ Регистрация успешна!', 'success');
+                    showLoginForm();
+
+                } catch (error) {
+                    showMessage('register', 'Ошибка регистрации: ' + error.message, 'error');
+                }
+            });
         }
 
-        // Переключение между формами
-        document.getElementById('to-register').addEventListener('click', function(e) {
-            e.preventDefault();
-            document.getElementById('login-form').classList.remove('active');
-            document.getElementById('register-form').classList.add('active');
-        });
+        function showRegisterForm() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('register-message').style.display = 'none';
+        }
 
-        document.getElementById('to-login').addEventListener('click', function(e) {
-            e.preventDefault();
-            document.getElementById('register-form').classList.remove('active');
-            document.getElementById('login-form').classList.add('active');
-        });
+        function showLoginForm() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('login-message').style.display = 'none';
+        }
 
-        // Обработка входа
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            
-            if (!email || !password) {
-                alert('Заполните все поля!');
+        function showMessage(formType, text, type) {
+            const messageDiv = document.getElementById(`${formType}-message`);
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+        }
+
+        async function checkAuth() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) {
+                currentUser = user;
+                showApp();
+            }
+        }
+
+        function showApp() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-container').style.display = 'flex';
+            updateProfile();
+            initMap();
+        }
+
+        // ==================== КАРТА ====================
+        function initMap() {
+            if (typeof L === 'undefined') {
+                console.error('Leaflet не загружен');
                 return;
             }
-            
-            // Имитация успешного входа
-            console.log('Вход выполнен:', email);
-            alert('Вход выполнен успешно! Переходим к карте...');
-            
-            // Переход к карте
-            showMap();
-        });
 
-        // Обработка регистрации
-        document.getElementById('registerForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value;
-            const email = document.getElementById('reg-email').value;
-            const password = document.getElementById('reg-password').value;
-            const confirm = document.getElementById('reg-confirm').value;
-            
-            if (!name || !email || !password || !confirm) {
-                alert('Заполните все поля!');
-                return;
-            }
-            
-            if (password !== confirm) {
-                alert('Пароли не совпадают!');
-                return;
-            }
-            
-            // Имитация успешной регистрации
-            console.log('Регистрация:', { name, email });
-            alert('Регистрация успешна! Добро пожаловать, ' + name + '!');
-            
-            // Переход к карте
-            showMap();
-        });
+            currentMap = L.map('map').setView([55.7558, 37.6176], 4);
 
-        // Функция показа карты
-        function showMap() {
-            try {
-                // Скрываем стартовое окно
-                document.getElementById('start-container').style.display = 'none';
-                // Показываем контейнер карты
-                const mapContainer = document.getElementById('map-container');
-                mapContainer.style.display = 'block';
-                
-                // Создаем простую карту с iframe (без HTTPS проблем)
-                mapContainer.innerHTML = `
-                    <div style="width:100%;height:100%;background:#f0f0f0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                        <h2 style="color:#1a2980;margin-bottom:20px;"><i class="fas fa-map-marked-alt"></i> Карта России</h2>
-                        <p style="color:#666;margin-bottom:30px;text-align:center;padding:0 20px;">
-                            Здесь будет интерактивная карта маршрутов России.<br>
-                            Для демонстрации используем изображение.
-                        </p>
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Russia_%28orthographic_projection%29.svg/400px-Russia_%28orthographic_projection%29.svg.png" 
-                             alt="Карта России" 
-                             style="width:80%;max-width:300px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);">
-                        <div style="margin-top:30px;">
-                            <button onclick="goBack()" style="padding:10px 20px;background:#1a2980;color:white;border:none;border-radius:5px;cursor:pointer;">
-                                <i class="fas fa-arrow-left"></i> Вернуться назад
-                            </button>
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap',
+                maxZoom: 19
+            }).addTo(currentMap);
+
+            // Обработчик кликов
+            currentMap.on('click', function(e) {
+                addMarker(e.latlng);
+            });
+
+            // Добавляем маркер Москвы
+            addMarker([55.7558, 37.6176], 'Москва - столица России');
+        }
+
+        function addMarker(latlng, popupText = 'Новая точка') {
+            if (!currentMap) return;
+
+            const marker = L.marker(latlng).addTo(currentMap)
+                .bindPopup(`
+                    <div style="padding: 10px;">
+                        <b>${popupText}</b><br>
+                        Широта: ${latlng.lat.toFixed(4)}<br>
+                        Долгота: ${latlng.lng.toFixed(4)}
+                    </div>
+                `)
+                .openPopup();
+
+            markers.push(marker);
+        }
+
+        function addMarkerAtCenter() {
+            if (!currentMap) return;
+            const center = currentMap.getCenter();
+            addMarker(center, 'Добавленная точка');
+        }
+
+        function centerOnUser() {
+            if (!currentMap) return;
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const latlng = [position.coords.latitude, position.coords.longitude];
+                    currentMap.setView(latlng, 13);
+                    addMarker(latlng, 'Вы здесь');
+                });
+            } else {
+                alert('Геолокация не поддерживается');
+            }
+        }
+
+        function clearMarkers() {
+            markers.forEach(marker => {
+                if (currentMap) currentMap.removeLayer(marker);
+            });
+            markers = [];
+        }
+
+        // ==================== МАРШРУТЫ ====================
+        function loadRoutes() {
+            routesData = [
+                {
+                    id: 1,
+                    title: 'Гастрономический тур по Питеру',
+                    type: 'гастрономический',
+                    image: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                    duration: '1 ч',
+                    rating: '6',
+                    difficulty: 'Средняя',
+                    description: 'Этот маршрут познакомит вас с самыми интересными местами города. Вы увидите архитектурные шедевры, попробуете местную кухню и почувствуете атмосферу города.',
+                    points: [
+                        'Отправная точка - Главная площадь',
+                        'Исторический музей',
+                        'Смотровая площадка',
+                        'Местное кафе с аутентичной кухней',
+                        'Парк для отдыха'
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'Архитектурные шедевры Москвы',
+                    type: 'архитектурный',
+                    image: 'https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                    duration: '2 ч',
+                    rating: '8',
+                    difficulty: 'Легкая',
+                    description: 'Исследуйте архитектурное наследие столицы от древних соборов до современных небоскребов.',
+                    points: [
+                        'Красная площадь',
+                        'Храм Василия Блаженного',
+                        'Московский Кремль',
+                        'Москва-Сити',
+                        'Парк Зарядье'
+                    ]
+                }
+            ];
+
+            renderRoutes();
+        }
+
+        function renderRoutes() {
+            const routesGrid = document.getElementById('routesGrid');
+            routesGrid.innerHTML = '';
+
+            routesData.forEach(route => {
+                const routeCard = document.createElement('div');
+                routeCard.className = 'route-card';
+                routeCard.innerHTML = `
+                    <img src="${route.image}" alt="${route.title}" class="route-image">
+                    <div class="route-info">
+                        <div class="route-tag">${route.type}</div>
+                        <h3 class="route-title">${route.title}</h3>
+                        <div class="route-meta">
+                            <span class="route-meta-item">
+                                <i class="far fa-clock"></i> ${route.duration}
+                            </span>
+                            <span class="route-meta-item">
+                                <i class="fas fa-star"></i> ${route.rating}/10
+                            </span>
+                            <span class="route-meta-item">
+                                <i class="fas fa-chart-line"></i> ${route.difficulty}
+                            </span>
                         </div>
                     </div>
                 `;
-                
-                // Добавляем обработчик для кнопки "Назад"
-                window.goBack = function() {
-                    document.getElementById('start-container').style.display = 'flex';
-                    mapContainer.style.display = 'none';
-                    mapContainer.innerHTML = '';
-                };
-                
-            } catch (error) {
-                console.error("Ошибка при отображении карты:", error);
-                alert("Произошла ошибка. Пожалуйста, обновите страницу.");
+
+                routeCard.addEventListener('click', () => alert(`Маршрут: ${route.title}\nОписание: ${route.description}`));
+                routesGrid.appendChild(routeCard);
+            });
+        }
+
+        // ==================== ФУНКЦИИ ПРОФИЛЯ ====================
+        function goBack() {
+            // Возврат на главную страницу
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('home-page').classList.add('active');
+            
+            // Обновить таб-бар
+            document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
+            document.querySelector('.tab-item[data-page="home"]').classList.add('active');
+            
+            // Обновить размер карты
+            if (typeof currentMap !== 'undefined' && currentMap) {
+                setTimeout(() => {
+                    currentMap.invalidateSize();
+                }, 100);
             }
         }
 
-        // Автозаполнение для тестирования
-        window.addEventListener('DOMContentLoaded', function() {
-            // Только для демо - предзаполняем поля
-            setTimeout(function() {
-                document.getElementById('login-email').value = 'demo@example.com';
-                document.getElementById('login-password').value = 'demo123';
-            }, 500);
-        });
+        let currentLang = 'ru';
+
+        const translations = {
+            ru: {
+                pageTitle: 'Профиль',
+                profileName: 'Алексей Иванов',
+                profileLocation: '📍 Санкт-Петербург, Россия',
+                lookingCompany: 'Ищу компанию',
+                statsTitle: 'Статистика',
+                routesLabel: 'Маршрутов',
+                ratingLabel: 'Рейтинг',
+                groupsLabel: 'Групп',
+                interestsTitle: 'Интересы',
+                interests: ['Архитектура', 'Еда', 'История', 'Искусство', 'Фотография', 'Активный отдых'],
+                achievementsTitle: 'Достижения',
+                galleryTitle: 'Галерея',
+                langBtn: '中文'
+            },
+            zh: {
+                pageTitle: '个人资料',
+                profileName: '阿列克谢·伊万诺夫',
+                profileLocation: '📍 俄罗斯圣彼得堡',
+                lookingCompany: '寻找同伴',
+                statsTitle: '统计',
+                routesLabel: '路线',
+                ratingLabel: '评分',
+                groupsLabel: '群组',
+                interestsTitle: '兴趣',
+                interests: ['建筑', '美食', '历史', '艺术', '摄影', '户外活动'],
+                achievementsTitle: '成就',
+                galleryTitle: '画廊',
+                langBtn: 'RU'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'zh' : 'ru';
+            const t = translations[currentLang];
+
+            document.getElementById('pageTitle').textContent = t.pageTitle;
+            document.getElementById('profileName').textContent = t.profileName;
+            document.getElementById('profileLocation').textContent = t.profileLocation;
+            document.getElementById('lookingCompany').textContent = t.lookingCompany;
+            document.getElementById('statsTitle').textContent = t.statsTitle;
+            document.getElementById('routesLabel').textContent = t.routesLabel;
+            document.getElementById('ratingLabel').textContent = t.ratingLabel;
+            document.getElementById('groupsLabel').textContent = t.groupsLabel;
+            document.getElementById('interestsTitle').textContent = t.interestsTitle;
+            document.getElementById('achievementsTitle').textContent = t.achievementsTitle;
+            document.getElementById('galleryTitle').textContent = t.galleryTitle;
+
+            const interestsGrid = document.getElementById('interestsGrid');
+            interestsGrid.innerHTML = t.interests.map(interest => 
+                `<span class="interest-tag">${interest}</span>`
+            ).join('');
+
+            document.querySelector('.lang-btn').textContent = t.langBtn;
+        }
+
+        // ==================== НАВИГАЦИЯ ====================
+        function setupTabBar() {
+            document.querySelectorAll('.tab-item').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const pageName = this.dataset.page;
+
+                    // Обновить таб-бар
+                    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Показать нужную страницу
+                    document.querySelectorAll('.page-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(`${pageName}-page`).classList.add('active');
+
+                    // Обновить размер карты если перешли на главную
+                    if (pageName === 'home' && currentMap) {
+                        setTimeout(() => {
+                            currentMap.invalidateSize();
+                        }, 100);
+                    }
+                });
+            });
+        }
     </script>
 </body>
 </html>
